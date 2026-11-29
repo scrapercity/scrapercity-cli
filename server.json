@@ -1,0 +1,36 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.scrapercity/scrapercity-cli",
+  "description": "B2B lead generation MCP server - 20+ scrapers, email finder, skip trace, and more.",
+  "repository": {
+    "url": "https://github.com/scrapercity/scrapercity-cli",
+    "source": "github"
+  },
+  "version": "1.0.59",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "scrapercity",
+      "version": "1.0.59",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "SCRAPERCITY_API_KEY",
+          "description": "Your ScraperCity API key (app.scrapercity.com, API page)",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

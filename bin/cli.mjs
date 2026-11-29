@@ -18,6 +18,14 @@ async function main() {
     switch (cmd) {
 
       // ── Auth ──────────────────────────────────────────────
+      // ── MCP server ────────────────────────────────────────
+      // "npx scrapercity mcp" starts the MCP server (stdio), the same as the scrapercity-mcp bin.
+      // MCP registries start a package as "npx scrapercity <args>", so this is how they launch it.
+      case 'mcp': {
+        await import('../bin/mcp.mjs')
+        return
+      }
+
       case 'login': {
         const key = args[0] || await ask('API key: ')
         sc.saveApiKey(key.trim())
@@ -538,6 +546,7 @@ ScraperCity CLI - B2B lead generation from your terminal
 
   Auth:
     scrapercity login [key]                  Save API key to ~/.scrapercityrc
+    scrapercity mcp                          Start the MCP server (stdio)
     scrapercity wallet                       Check balance and plan
 
   Scrapers:
