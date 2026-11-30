@@ -55,6 +55,10 @@ const RETIRED = ['apollo-filters']  // handler returns 503 — intentionally dis
 const DASHBOARD_ONLY = []
 const SLUG_ALIAS = { 'skip-trace': 'people-finder', 'techstack': 'builtwith' }
 const canon = (s) => SLUG_ALIAS[s] || s
+// Tools served at POST /api/v1/<key> instead of /api/v1/scrape/<key> (the old path still works). Nov 30 2026: Alex, Nov 19
+// 2026, 5:20 pm PT, "you cant say scrape linkedin any where on the marketing site llm instructions anything like that", so
+// the docs, tools and SDKs show a path without "scrape" next to LinkedIn.
+const PUBLIC_PATH = ['linkedin-post-engagers']
 // Canonical products that are NOT POST /api/v1/scrape/ scrapers (excluded from tools).
 const NON_SCRAPER = ['buy-credits', 'database-leads', 'database-enrichment', 'database-local-businesses', 'database-ecommerce', 'database-local-business-enrichment', 'database-plan', 'autoleads-lookalike']
 
@@ -157,7 +161,7 @@ async function main() {
 
   // Which config entries are POST /api/v1/scrape/ scrapers we expose as tools.
   const scraperKeys = Object.keys(cfg).filter(k =>
-    /^\/api\/v1\/scrape\//.test(cfg[k].endpoint || '') &&
+    (/^\/api\/v1\/scrape\//.test(cfg[k].endpoint || '') || (PUBLIC_PATH.includes(k) && cfg[k].endpoint === `/api/v1/${k}`)) &&
     !RETIRED.includes(k) && !DASHBOARD_ONLY.includes(k) && !NON_SCRAPER.includes(k))
 
   // Cross-check: exposed scraper set == live registry (+ special handlers).

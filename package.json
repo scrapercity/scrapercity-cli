@@ -1,6 +1,6 @@
 {
   "name": "scrapercity",
-  "version": "1.0.59",
+  "version": "1.0.60",
   "mcpName": "io.github.scrapercity/scrapercity-cli",
   "description": "ScraperCity SDK, CLI & MCP Server - B2B lead generation for AI agents and developers",
   "type": "module",
