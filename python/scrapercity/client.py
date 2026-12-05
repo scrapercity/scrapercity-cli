@@ -301,6 +301,10 @@ class ScraperCity:
         """Query the local business database."""
         return self._db("database-local-businesses", "/api/v1/database/local-businesses", params)
 
+    def query_doctors(self, **params) -> dict:
+        """Query the US doctors and healthcare providers database (NPI registry)."""
+        return self._db("database-doctors", "/api/v1/database/doctors", params)
+
     def query_ecommerce(self, **params) -> dict:
         """Query the ecommerce store database."""
         return self._db("database-ecommerce", "/api/v1/database/ecommerce", params, post_when_long=False)

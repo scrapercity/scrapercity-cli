@@ -59,6 +59,8 @@ _UTILITY_HANDLERS: Dict[str, Callable] = {
     "query_lead_database": lambda sc, a: sc.query_leads(**_db_params(a, ["hasEmail", "hasPhone", "excludeDelivered", "replaceLeftContacts"])),
     "query_local_business_database": lambda sc, a: sc.query_local_businesses(
         **_db_params(a, ["hasEmail", "hasPhone", "hasWebsite", "hasContact", "excludeDelivered", "replaceLeftContacts"])),
+    "query_doctors_database": lambda sc, a: sc.query_doctors(
+        **_db_params(a, ["hasEmail", "hasPhone", "hasWebsite", "excludeDelivered"])),
     "query_ecommerce_database": lambda sc, a: sc.query_ecommerce(
         **_db_params(a, ["hasEmail", "hasPhone", "hasInstagram", "hasFacebook", "hasTiktok", "hasYoutube", "excludeDelivered", "replaceLeftContacts"])),
 }

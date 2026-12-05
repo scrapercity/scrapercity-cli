@@ -60,7 +60,7 @@ const canon = (s) => SLUG_ALIAS[s] || s
 // the docs, tools and SDKs show a path without "scrape" next to LinkedIn.
 const PUBLIC_PATH = ['linkedin-post-engagers']
 // Canonical products that are NOT POST /api/v1/scrape/ scrapers (excluded from tools).
-const NON_SCRAPER = ['buy-credits', 'database-leads', 'database-enrichment', 'database-local-businesses', 'database-ecommerce', 'database-local-business-enrichment', 'database-plan', 'autoleads-lookalike']
+const NON_SCRAPER = ['buy-credits', 'database-leads', 'database-enrichment', 'database-local-businesses', 'database-doctors', 'database-ecommerce', 'database-local-business-enrichment', 'database-plan', 'autoleads-lookalike']
 
 // ── Price source of truth = the PRICE_PER_*_MICRO env vars ─────
 // The backend charges from these (generic path via registry.priceEnv, special handlers

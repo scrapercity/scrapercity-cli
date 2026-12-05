@@ -58,6 +58,6 @@ test('the MCP lists plan_search with a required query and an optional database',
   const tool = list.find(t => t.name === 'plan_search')
   assert.ok(tool)
   assert.deepEqual(tool.inputSchema.required, ['query'])
-  assert.deepEqual(tool.inputSchema.properties.database.enum, ['leads', 'local', 'ecommerce'])
+  assert.deepEqual(tool.inputSchema.properties.database.enum, ['leads', 'local', 'ecommerce', 'doctors'])
   assert.ok(!/[–—]/.test(tool.description))
 })

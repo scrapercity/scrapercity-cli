@@ -327,6 +327,18 @@ GET /api/v1/database/local-businesses?category=Dentist&country=US&hasContact=tru
   503: the search took too long to run. Narrow it (add a category, a city, a state or a postal
   code) and retry.
 
+GET /api/v1/database/doctors?category=Family%20Medicine&state=Texas&providerType=individual&hasPhone=true&limit=100
+  US doctors and healthcare providers: about 9.5 million doctors, dentists, nurses, therapists,
+  clinics, hospitals and pharmacies from the national provider registry (NPI). Included on $149/mo
+  and up (100k new records/day, shared with the Local Business Database); per record below it.
+  keyword (a specialty in plain words, "pediatric dentist"; repeat for several), category (the
+  registry's specialty names, "Family Medicine"), notCategory, location (US states, cities or ZIP
+  codes; repeat), state, city, postalCode, providerType (individual or organization), npi (10-digit
+  numbers; repeat or comma separated), title (provider or practice name), query, hasEmail, hasPhone,
+  hasWebsite, excludeDelivered, after, page, limit. POST with a JSON body takes the same parameters.
+  Each provider has npi and provider_type besides the business fields. The same search also works
+  as /api/v1/database/local-businesses?dataset=doctors.
+
 GET /api/v1/database/ecommerce?...
   Same pattern (including excludeDelivered and after), different dataset.
   Technologies: technologies (runs any of), technologiesAll (runs all of), notTechnologies

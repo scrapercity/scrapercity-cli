@@ -458,6 +458,38 @@ async function main() {
         break
       }
 
+      // ── Database: US doctors and healthcare providers ($149/mo plan and up) ──
+      case 'db-doctors': {
+        const params = {}
+        const keyFor = { '--keyword': 'keyword', '--category': 'category', '--not-category': 'notCategory', '--location': 'location',
+                        '--state': 'state', '--city': 'city', '--postal-code': 'postalCode', '--provider-type': 'providerType',
+                        '--npi': 'npi', '--title': 'title', '--query': 'query', '--page': 'page', '--limit': 'limit', '--after': 'after' }
+        // as db-local: list filters take commas, locations semicolons
+        const lists = new Set(['--category', '--not-category', '--npi'])
+        for (const f of Object.keys(keyFor)) {
+          const v = flag(f)
+          if (v === undefined) continue
+          params[keyFor[f]] = lists.has(f) ? String(v).split(',').map(s => s.trim()).filter(Boolean)
+            : f === '--location' ? String(v).split(';').map(s => s.trim()).filter(Boolean) : v
+        }
+        if (flagBool('--has-email')) params.hasEmail = 'true'
+        if (flagBool('--has-phone')) params.hasPhone = 'true'
+        if (flagBool('--has-website')) params.hasWebsite = 'true'
+        if (flagBool('--exclude-delivered')) params.excludeDelivered = 'true'
+        const r = await sc.dbDoctors(params)
+        console.log(`${r.pagination?.total || '?'} total providers, page ${r.pagination?.page || 1} of ${r.pagination?.totalPages || '?'}`)
+        if (r.pagination?.next_after) console.log(`Next page: --after ${r.pagination.next_after}`)
+        if (r.searched_as) {
+          const places = (r.searched_as.places || []).map(p => p.not_found ? `${p.text} (not found)` : p.read_as)
+          if (places.length) console.log(`Places: ${places.slice(0, 10).join('; ')}${places.length > 10 ? ` and ${places.length - 10} more` : ''}`)
+          const none = (r.searched_as.keywords || []).filter(k => k.matches_nothing).map(k => k.text)
+          if (none.length) console.log(`Keywords no provider name or specialty has: ${none.join(', ')}`)
+        }
+        console.log(json(r.data?.slice(0, 3) || r))
+        if (r.data?.length > 3) console.log(`... and ${r.data.length - 3} more`)
+        break
+      }
+
       // ── Plan: plain English -> database searches ($149/mo plan and up) ──
       // ── Start here (no key needed) ──
       case 'start': {
@@ -606,7 +638,7 @@ ScraperCity CLI - B2B lead generation from your terminal
       --min-rating --max-rating --min-reviews --max-reviews
       --has-email --has-phone --has-website --has-contact (only businesses with a named contact person)
       --max-locations 3                      Skip businesses with over 3 locations (businesses with the same website)
-      --dataset doctors                      US doctors and healthcare providers (NPI registry) instead of businesses
+      --dataset doctors                      US doctors and healthcare providers (same as db-doctors)
       --provider-type individual             With doctors: individual or organization
       --npi 1234567893,1679576722            Look up providers by NPI number
       --not-category
@@ -614,6 +646,16 @@ ScraperCity CLI - B2B lead generation from your terminal
       --url "<Google Maps search URL>"  Search with that URL's keyword and place
       --exclude-delivered                    Only businesses you don't already have
       --replace-left-contacts                Also start a run that swaps contact people who have left for the person in that role now
+      --after <id>                           Cursor paging (start with 0, then use the printed next id)
+    scrapercity db-doctors [filters]         Query the US doctors and healthcare providers database (NPI registry)
+      --keyword "pediatric dentist"          A specialty or what the provider does
+      --location "Houston, TX; 78701"        US states, cities or ZIP codes (separate with ;)
+      --category "Family Medicine"           Specialties as the registry names them (comma separated)
+      --provider-type individual             individual or organization
+      --npi 1234567893,1679576722            Look up providers by NPI number
+      --state --city --postal-code --title --query --not-category
+      --has-email --has-phone --has-website
+      --exclude-delivered                    Only providers you don't already have
       --after <id>                           Cursor paging (start with 0, then use the printed next id)
 
   Env: SCRAPERCITY_API_KEY=...  or  scrapercity login

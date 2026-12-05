@@ -192,6 +192,7 @@ Both SDKs carry the same tool list as the MCP server, regenerated from the live 
 | **Criminal Records** | Background check by name | $1.00 if found |
 | **Lead Database** | B2B contacts, instant query | Included on $149/mo and up; per new lead from credits below it |
 | **Local Business Database** | Local businesses with phones, emails and ratings, instant query | Included on $149/mo and up; per new business from credits below it |
+| **Doctors Database** | US doctors, dentists and clinics from the NPI registry, instant query | Included on $149/mo and up; per new provider from credits below it |
 
 ## Before You Send
 
