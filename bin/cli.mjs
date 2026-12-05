@@ -423,11 +423,12 @@ async function main() {
                         '--postal-code': 'postalCode', '--query': 'query', '--min-rating': 'minRating', '--max-rating': 'maxRating',
                         '--min-reviews': 'minReviews', '--max-reviews': 'maxReviews', '--page': 'page', '--limit': 'limit',
                         '--after': 'after', '--url': 'url', '--title': 'title', '--not-category': 'notCategory',
-                        '--box': 'box', '--keyword': 'keyword', '--location': 'location', '--max-locations': 'maxLocations' }
+                        '--box': 'box', '--keyword': 'keyword', '--location': 'location', '--max-locations': 'maxLocations',
+                        '--dataset': 'dataset', '--provider-type': 'providerType', '--npi': 'npi' }
         // List filters take commas: --category "Dentist,Orthodontist" sends both. Locations take semicolons, since a
         // place has commas of its own: --location "Houston, TX; Austin, TX"
         // (--keyword goes as typed: the server splits a list on commas and keeps "plumbers in Austin, TX" whole)
-        const lists = new Set(['--category', '--country', '--not-category'])
+        const lists = new Set(['--category', '--country', '--not-category', '--npi'])
         for (const f of Object.keys(keyFor)) {
           const v = flag(f)
           if (v === undefined) continue
@@ -605,6 +606,9 @@ ScraperCity CLI - B2B lead generation from your terminal
       --min-rating --max-rating --min-reviews --max-reviews
       --has-email --has-phone --has-website --has-contact (only businesses with a named contact person)
       --max-locations 3                      Skip businesses with over 3 locations (businesses with the same website)
+      --dataset doctors                      US doctors and healthcare providers (NPI registry) instead of businesses
+      --provider-type individual             With doctors: individual or organization
+      --npi 1234567893,1679576722            Look up providers by NPI number
       --not-category
       --box "minLat,minLng,maxLat,maxLng"    Only businesses inside this map area
       --url "<Google Maps search URL>"  Search with that URL's keyword and place
