@@ -159,7 +159,7 @@ Both SDKs carry the same tool list as the MCP server, regenerated from the live 
 | `scrape_job_change_checker` | /api/v1/scrape/job-change-checker | $0.02 per replacement found, free on the $649 plan |
 | `scrape_website_contacts` | /api/v1/scrape/website-contacts | $0.004 per website with an email or phone found |
 | `find_job_posts` | /api/v1/scrape/job-scraper | $0.0009 per job post, decision maker included; minimum charge per search |
-| `scrape_instagram_leads` | /api/v1/scrape/instagram-leads | $0.0023 per profile found by keyword or hashtag, $0.0006 per profile from your own list |
+| `scrape_instagram_leads` | /api/v1/scrape/instagram-leads | $0.0024 per profile found by keyword or hashtag, $0.0015 per profile from your own list (until December 19, 2026: $0.0023 and $0.0006) |
 | `scrape_instagram_posts` | /api/v1/scrape/instagram-posts | $0.0015 per post |
 | `scrape_instagram_comments` | /api/v1/scrape/instagram-comments | $0.0009 per comment |
 | `scrape_instagram_followers` | /api/v1/scrape/instagram-followers | $0.0020 per account |
