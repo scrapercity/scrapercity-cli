@@ -59,6 +59,6 @@
   "scripts": {
     "generate": "node scripts/generate.mjs",
     "prepublishOnly": "node scripts/generate.mjs --check && bash scripts/publish-python.sh",
-    "test": "node --test test/*.test.mjs"
+    "test": "node scripts/test.mjs"
   }
 }
