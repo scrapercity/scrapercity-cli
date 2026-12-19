@@ -312,7 +312,15 @@ GET /api/v1/database/local-businesses?category=Dentist&country=US&hasContact=tru
            retry later or search without it (it is never ignored).
   box=minLat,minLng,maxLat,maxLng: only businesses inside that map area (a box that can't be
            read returns 400).
-  Exclusions: notCategory (repeat for several)
+  Exclusions: notCategory (repeat for several); excludeIndustry=insurance or excludeIndustry=public sector
+           (whole industries: insurance agencies, brokers and companies; government offices, courts,
+           police, fire stations, post offices, public schools, libraries, the military).
+  postalCode=77002&radiusMiles=25: a ZIP or postal code and the businesses within that many miles
+           of it (0.5 to 100). A US ZIP includes its ZIP+4 addresses. radiusMiles with no postalCode
+           returns 400.
+  employeesMin=10, employeesMax=200: the size of the company that owns the business's website;
+           businesses with no known size are left out. Each business returns employees (null when
+           unknown). A value that is not a whole number returns 400.
   url=<Google Maps search URL>: use that search's keyword and place (other params override).
            The response adds search_translation: { applied, approximated, not_supported }.
            A URL with nothing the database can use returns 400.

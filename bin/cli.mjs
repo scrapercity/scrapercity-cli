@@ -425,11 +425,12 @@ async function main() {
                         '--after': 'after', '--url': 'url', '--title': 'title', '--not-category': 'notCategory',
                         '--box': 'box', '--keyword': 'keyword', '--location': 'location', '--max-locations': 'maxLocations',
                         '--contact-max-listings': 'contactMaxListings',
+                        '--radius-miles': 'radiusMiles', '--exclude-industry': 'excludeIndustry', '--employees-min': 'employeesMin', '--employees-max': 'employeesMax',
                         '--dataset': 'dataset', '--provider-type': 'providerType', '--npi': 'npi' }
         // List filters take commas: --category "Dentist,Orthodontist" sends both. Locations take semicolons, since a
         // place has commas of its own: --location "Houston, TX; Austin, TX"
         // (--keyword goes as typed: the server splits a list on commas and keeps "plumbers in Austin, TX" whole)
-        const lists = new Set(['--category', '--country', '--not-category', '--npi'])
+        const lists = new Set(['--category', '--country', '--not-category', '--npi', '--exclude-industry'])
         for (const f of Object.keys(keyFor)) {
           const v = flag(f)
           if (v === undefined) continue
@@ -464,7 +465,7 @@ async function main() {
       case 'db-doctors': {
         const params = {}
         const keyFor = { '--keyword': 'keyword', '--category': 'category', '--not-category': 'notCategory', '--location': 'location',
-                        '--state': 'state', '--city': 'city', '--postal-code': 'postalCode', '--provider-type': 'providerType',
+                        '--state': 'state', '--city': 'city', '--postal-code': 'postalCode', '--radius-miles': 'radiusMiles', '--provider-type': 'providerType',
                         '--npi': 'npi', '--title': 'title', '--query': 'query', '--page': 'page', '--limit': 'limit', '--after': 'after' }
         // as db-local: list filters take commas, locations semicolons
         const lists = new Set(['--category', '--not-category', '--npi'])
@@ -642,6 +643,9 @@ ScraperCity CLI - B2B lead generation from your terminal
       --max-locations 3                      Skip businesses with over 3 locations (businesses with the same website)
       --contact-max-listings 10              Leave out the contact person when over 10 listings share the website (chain staff)
       --contact-domain-match                 Leave out the contact person when their email is at another company
+      --postal-code 77002 --radius-miles 25  A ZIP code and the businesses within 25 miles of it
+      --exclude-industry "insurance,public sector"  Leave out whole industries
+      --employees-min 10 --employees-max 200 Company size (businesses with no known size are left out)
       --dataset doctors                      US doctors and healthcare providers (same as db-doctors)
       --provider-type individual             With doctors: individual or organization
       --npi 1234567893,1679576722            Look up providers by NPI number
@@ -658,6 +662,7 @@ ScraperCity CLI - B2B lead generation from your terminal
       --provider-type individual             individual or organization
       --npi 1234567893,1679576722            Look up providers by NPI number
       --state --city --postal-code --title --query --not-category
+      --postal-code 77002 --radius-miles 10  Also the providers within 10 miles of that ZIP
       --has-email --has-phone --has-website
       --exclude-delivered                    Only providers you don't already have
       --after <id>                           Cursor paging (start with 0, then use the printed next id)
