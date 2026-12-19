@@ -424,6 +424,7 @@ async function main() {
                         '--min-reviews': 'minReviews', '--max-reviews': 'maxReviews', '--page': 'page', '--limit': 'limit',
                         '--after': 'after', '--url': 'url', '--title': 'title', '--not-category': 'notCategory',
                         '--box': 'box', '--keyword': 'keyword', '--location': 'location', '--max-locations': 'maxLocations',
+                        '--contact-max-listings': 'contactMaxListings',
                         '--dataset': 'dataset', '--provider-type': 'providerType', '--npi': 'npi' }
         // List filters take commas: --category "Dentist,Orthodontist" sends both. Locations take semicolons, since a
         // place has commas of its own: --location "Houston, TX; Austin, TX"
@@ -439,6 +440,7 @@ async function main() {
         if (flagBool('--has-phone')) params.hasPhone = 'true'
         if (flagBool('--has-website')) params.hasWebsite = 'true'
         if (flagBool('--has-contact')) params.hasContact = 'true'
+        if (flagBool('--contact-domain-match')) params.contactDomainMatch = 'true'
         if (flagBool('--exclude-delivered')) params.excludeDelivered = 'true'
         if (flagBool('--replace-left-contacts')) params.replaceLeftContacts = 'true'
         const r = await sc.dbLocalBusinesses(params)
@@ -638,6 +640,8 @@ ScraperCity CLI - B2B lead generation from your terminal
       --min-rating --max-rating --min-reviews --max-reviews
       --has-email --has-phone --has-website --has-contact (only businesses with a named contact person)
       --max-locations 3                      Skip businesses with over 3 locations (businesses with the same website)
+      --contact-max-listings 10              Leave out the contact person when over 10 listings share the website (chain staff)
+      --contact-domain-match                 Leave out the contact person when their email is at another company
       --dataset doctors                      US doctors and healthcare providers (same as db-doctors)
       --provider-type individual             With doctors: individual or organization
       --npi 1234567893,1679576722            Look up providers by NPI number

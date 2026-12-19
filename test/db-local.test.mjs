@@ -152,3 +152,28 @@ test('the Python SDK catalog carries the same query_local_business_database (max
   assert.deepEqual(got, want)
   assert.equal(got.inputSchema.properties.maxLocations.type, 'integer')
 })
+
+test('query_local_business_database takes contactMaxListings and contactDomainMatch and sends them on', async () => {
+  const { TOOLS, callTool } = await import('../lib/tools.mjs')
+  const tool = TOOLS.find(t => t.name === 'query_local_business_database')
+  assert.equal(tool.inputSchema.properties.contactMaxListings.type, 'integer')
+  assert.equal(tool.inputSchema.properties.contactDomainMatch.type, 'boolean')
+  assert.match(tool.description, /contactMaxListings=10/)
+  const calls = await withFetch(() => callTool('query_local_business_database', { keyword: ['auto repair'], location: ['Houston TX'], hasContact: true, contactMaxListings: 10, contactDomainMatch: true }))
+  const u = new URL(calls[0].url)
+  assert.equal(u.searchParams.get('contactMaxListings'), '10')
+  assert.equal(u.searchParams.get('contactDomainMatch'), 'true')
+  const off = await withFetch(() => callTool('query_local_business_database', { keyword: ['auto repair'], contactDomainMatch: false }))
+  assert.equal(new URL(off[0].url).searchParams.get('contactDomainMatch'), null)
+})
+
+test('CLI db-local passes --contact-max-listings and --contact-domain-match', () => {
+  const c = capture()
+  execFileSync(process.execPath, ['--import', CAPTURE_MOD, path.join(ROOT, 'bin', 'cli.mjs'), 'db-local',
+    '--keyword', 'auto repair', '--contact-max-listings', '10', '--contact-domain-match'],
+  { env: { ...process.env, SC_CAPTURE: c.file, SCRAPERCITY_API_KEY: 'k' }, stdio: 'pipe' })
+  const [r] = c.read()
+  const u = new URL(r.url)
+  assert.equal(u.searchParams.get('contactMaxListings'), '10')
+  assert.equal(u.searchParams.get('contactDomainMatch'), 'true')
+})
