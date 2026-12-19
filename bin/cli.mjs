@@ -631,8 +631,8 @@ ScraperCity CLI - B2B lead generation from your terminal
       --keywords --revenue-min --revenue-max --company-country --company-state --company-city
       --not-title --not-keywords --not-industry
       --technologies --technologies-all --not-technologies   Website technologies: any of / all of / none of (comma separated)
-      --signals hiring,ads,retirement_plan,benefits_plan   Buyer signals: companies hiring, running ads, or with a 401(k)/retirement or benefit plan on file (any of)
-      --signal-days N   How recent a signal must be (default 90 for hiring and ads, 730 for the plans)
+      --signals hiring,ads,retirement_plan,benefits_plan,funding   Buyer signals: companies hiring, running ads, with a 401(k)/retirement or benefit plan on file, or recently funded (any of)
+      --signal-days N   How recent a signal must be (default 90 for hiring and ads, 730 for the plans, 365 for funding)
       --url "<people-search URL>"  Search with that URL's filters
       --exclude-delivered                    Only leads you don't already have
       --replace-left-contacts                Also start a run that swaps contacts who have left for the person in that role now

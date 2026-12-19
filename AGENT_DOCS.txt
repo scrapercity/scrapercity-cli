@@ -268,8 +268,10 @@ GET /api/v1/database/leads?title=CTO&country=United States&hasEmail=true&page=1&
   Buyer signals: signals (any of, comma separated): hiring (open job posts, last 90 days), ads (runs
            online ads, last 90 days), retirement_plan (a 401(k), pension or other retirement plan on file
            with the US Labor Department, last 2 years), benefits_plan (an employee health or welfare
-           benefit plan on file, last 2 years). signalDays=N sets how recent (1-3650).
+           benefit plan on file, last 2 years), funding (raised money in a private round: an SEC Form D
+           notice with money sold, last year). signalDays=N sets how recent (1-3650).
            E.g. HR directors at companies with a 401(k): title=HR%20Director&signals=retirement_plan
+           CFOs at recently funded companies: title=CFO&signals=funding
   url=<people-search URL>: use that search's filters (other params override).
            The response adds search_translation: { applied, approximated, not_supported }.
            A URL with no filters the database can use returns 400.
