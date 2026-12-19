@@ -391,11 +391,12 @@ async function main() {
                         '--not-keywords': 'notKeywords', '--not-industry': 'notIndustry',
                         '--email-status': 'emailStatus',
                         '--technologies': 'technologies', '--technologies-all': 'technologiesAll',
-                        '--not-technologies': 'notTechnologies' }
+                        '--not-technologies': 'notTechnologies',
+                        '--signals': 'signals', '--signal-days': 'signalDays' }
         // List filters take commas: --country "United States,Canada" sends both.
         const lists = new Set(['--industry', '--country', '--state', '--seniority', '--department',
                                '--company-country', '--company-state', '--not-industry',
-                               '--technologies', '--technologies-all', '--not-technologies'])
+                               '--technologies', '--technologies-all', '--not-technologies', '--signals'])
         for (const f of Object.keys(keyFor)) {
           const v = flag(f)
           if (v === undefined) continue
@@ -630,6 +631,8 @@ ScraperCity CLI - B2B lead generation from your terminal
       --keywords --revenue-min --revenue-max --company-country --company-state --company-city
       --not-title --not-keywords --not-industry
       --technologies --technologies-all --not-technologies   Website technologies: any of / all of / none of (comma separated)
+      --signals hiring,ads,retirement_plan,benefits_plan   Buyer signals: companies hiring, running ads, or with a 401(k)/retirement or benefit plan on file (any of)
+      --signal-days N   How recent a signal must be (default 90 for hiring and ads, 730 for the plans)
       --url "<people-search URL>"  Search with that URL's filters
       --exclude-delivered                    Only leads you don't already have
       --replace-left-contacts                Also start a run that swaps contacts who have left for the person in that role now
