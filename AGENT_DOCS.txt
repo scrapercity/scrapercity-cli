@@ -326,6 +326,17 @@ GET /api/v1/database/local-businesses?category=Dentist&country=US&hasContact=tru
   employeesMin=10, employeesMax=200: the size of the company that owns the business's website;
            businesses with no known size are left out. Each business returns employees (null when
            unknown). A value that is not a whole number returns 400.
+  contactMaxListings=10: leave out the contact person (never the business) when more than 10
+           listings share the business's website, the mark of a chain, franchise or directory
+           contact. 10 keeps owners and drops chain and franchise staff. A whole number, 1 or more;
+           anything else returns 400.
+  contactDomainMatch=true: leave out the contact person when their email is plainly at another
+           company than the business (personal addresses are kept).
+           With either one the business, its phone and emails still come back. Each business
+           returns contact_listings (listings sharing the contact's website),
+           contact_domain_match (true, false, or null for a personal or missing address) and
+           contact_left_out ("shared" or "other_company" when a filter cleared the contact).
+           With hasContact=true only businesses whose contact is kept come back.
   url=<Google Maps search URL>: use that search's keyword and place (other params override).
            The response adds search_translation: { applied, approximated, not_supported }.
            A URL with nothing the database can use returns 400.
