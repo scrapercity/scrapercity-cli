@@ -28,7 +28,7 @@ Auth: `Authorization: Bearer $SCRAPERCITY_API_KEY` on all requests.
 |------|----------|-------|
 | `scrape_apollo` | /api/v1/scrape/apollo | $0.0039 per lead |
 | `scrape_website_finder` | /api/v1/scrape/website-finder | $0.0499 per contact found |
-| `find_people` | /api/v1/scrape/skip-trace | $0.0199 per result (searches with 0 matches are billed as 1 result) |
+| `find_people` | /api/v1/scrape/skip-trace | $0.0199 per row returned, up to max_results (rows with no match count; a search that finds nobody is billed as 1 row) |
 | `scrape_distress_list` | /api/v1/scrape/distress-list | $0.05 per property |
 | `validate_emails` | /api/v1/scrape/email-validator | $0.0017 per email |
 | `scrape_maps` | /api/v1/scrape/maps | $0.0099 per business |
