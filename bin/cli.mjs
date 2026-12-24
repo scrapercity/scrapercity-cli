@@ -379,7 +379,7 @@ async function main() {
       case 'db-leads': {
         const params = {}
         const keyFor = { '--title': 'title', '--industry': 'industry', '--country': 'country',
-                        '--state': 'state', '--city': 'city', '--company': 'companyName',
+                        '--state': 'state', '--city': 'city', '--city-exact': 'cityExact', '--company': 'companyName',
                         '--domain': 'companyDomain',
                         '--seniority': 'seniority', '--department': 'department',
                         '--page': 'page', '--limit': 'limit',
@@ -396,7 +396,7 @@ async function main() {
         // List filters take commas: --country "United States,Canada" sends both.
         const lists = new Set(['--industry', '--country', '--state', '--seniority', '--department',
                                '--company-country', '--company-state', '--not-industry',
-                               '--technologies', '--technologies-all', '--not-technologies', '--signals'])
+                               '--technologies', '--technologies-all', '--not-technologies', '--signals', '--city-exact'])
         for (const f of Object.keys(keyFor)) {
           const v = flag(f)
           if (v === undefined) continue
@@ -625,7 +625,7 @@ ScraperCity CLI - B2B lead generation from your terminal
 
   Database (included on $149/mo and up; per record from credits on a trial or $49):
     scrapercity db-leads [filters]           Query lead database
-      --title --industry --country --state --city --company --domain --seniority --department
+      --title --industry --country --state --city --city-exact --company --domain --seniority --department
       --min-employees --max-employees --has-email --has-phone
       --email-status valid   Only people whose email our checker answered valid in the last 90 days
       --keywords --revenue-min --revenue-max --company-country --company-state --company-city
