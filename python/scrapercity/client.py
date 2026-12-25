@@ -294,19 +294,39 @@ class ScraperCity:
 
     # ── Databases ($149/mo plan and up) ────────────────────────
     def query_leads(self, **params) -> dict:
-        """Query the B2B lead database (people at companies)."""
+        """Query the B2B lead database (people at companies).
+
+        pagination.has_more in the answer says whether more records follow. When
+        pagination.total_is_estimate is true, total and totalPages are estimates:
+        page on has_more, not on totalPages.
+        """
         return self._db("database-leads", "/api/v1/database/leads", params)
 
     def query_local_businesses(self, **params) -> dict:
-        """Query the local business database."""
+        """Query the local business database.
+
+        pagination.has_more in the answer says whether more records follow. When
+        pagination.total_is_estimate is true, total and totalPages are estimates:
+        page on has_more, not on totalPages.
+        """
         return self._db("database-local-businesses", "/api/v1/database/local-businesses", params)
 
     def query_doctors(self, **params) -> dict:
-        """Query the US doctors and healthcare providers database (NPI registry)."""
+        """Query the US doctors and healthcare providers database (NPI registry).
+
+        pagination.has_more in the answer says whether more records follow. When
+        pagination.total_is_estimate is true, total and totalPages are estimates:
+        page on has_more, not on totalPages.
+        """
         return self._db("database-doctors", "/api/v1/database/doctors", params)
 
     def query_ecommerce(self, **params) -> dict:
-        """Query the ecommerce store database."""
+        """Query the ecommerce store database.
+
+        pagination.has_more in the answer says whether more records follow. When
+        pagination.total_is_estimate is true, total and totalPages are estimates:
+        page on has_more, not on totalPages.
+        """
         return self._db("database-ecommerce", "/api/v1/database/ecommerce", params, post_when_long=False)
 
     def start_here(self, query: Optional[str] = None) -> dict:

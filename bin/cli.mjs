@@ -13,6 +13,15 @@ const json = (d) => JSON.stringify(d, null, 2)
 
 function die(msg) { console.error(`✗ ${msg}`); process.exit(1) }
 
+// The totals line of a database search. A search too big to count in time comes back with total_is_estimate: its
+// total and totalPages are guesses, so they print as "about N", with has_more saying whether rows really follow.
+function totalsLine(p, noun) {
+  const page = p?.page || 1
+  if (!p?.total_is_estimate) return `${p?.total ?? '?'} total ${noun}, page ${page} of ${p?.totalPages ?? '?'}`
+  const more = p.has_more === true ? `; more ${noun} follow this page` : p.has_more === false ? `; no more ${noun} after this page` : ''
+  return `about ${p.total ?? '?'} total ${noun} (estimate), page ${page}${more}`
+}
+
 async function main() {
   try {
     switch (cmd) {
@@ -407,7 +416,7 @@ async function main() {
         if (flagBool('--exclude-delivered')) params.excludeDelivered = 'true'
         if (flagBool('--replace-left-contacts')) params.replaceLeftContacts = 'true'
         const r = await sc.dbLeads(params)
-        console.log(`${r.pagination?.total || '?'} total leads, page ${r.pagination?.page || 1} of ${r.pagination?.totalPages || '?'}`)
+        console.log(totalsLine(r.pagination, 'leads'))
         if (r.pagination?.next_after) console.log(`Next page: --after ${r.pagination.next_after}`)
         if (r.replacement?.run_id) console.log(`Contacts who have left are being replaced: scrapercity status ${r.replacement.run_id}, then scrapercity download ${r.replacement.run_id}`)
         const tr = r.search_translation || r.apollo_translation
@@ -446,7 +455,7 @@ async function main() {
         if (flagBool('--exclude-delivered')) params.excludeDelivered = 'true'
         if (flagBool('--replace-left-contacts')) params.replaceLeftContacts = 'true'
         const r = await sc.dbLocalBusinesses(params)
-        console.log(`${r.pagination?.total || '?'} total businesses, page ${r.pagination?.page || 1} of ${r.pagination?.totalPages || '?'}`)
+        console.log(totalsLine(r.pagination, 'businesses'))
         if (r.pagination?.next_after) console.log(`Next page: --after ${r.pagination.next_after}`)
         if (r.replacement?.run_id) console.log(`Contacts who have left are being replaced: scrapercity status ${r.replacement.run_id}, then scrapercity download ${r.replacement.run_id}`)
         if (r.search_translation?.not_supported?.length) console.log(`Not supported from the search URL: ${r.search_translation.not_supported.join(', ')}`)
@@ -481,7 +490,7 @@ async function main() {
         if (flagBool('--has-website')) params.hasWebsite = 'true'
         if (flagBool('--exclude-delivered')) params.excludeDelivered = 'true'
         const r = await sc.dbDoctors(params)
-        console.log(`${r.pagination?.total || '?'} total providers, page ${r.pagination?.page || 1} of ${r.pagination?.totalPages || '?'}`)
+        console.log(totalsLine(r.pagination, 'providers'))
         if (r.pagination?.next_after) console.log(`Next page: --after ${r.pagination.next_after}`)
         if (r.searched_as) {
           const places = (r.searched_as.places || []).map(p => p.not_found ? `${p.text} (not found)` : p.read_as)

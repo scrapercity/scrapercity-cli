@@ -286,9 +286,12 @@ GET /api/v1/database/leads?title=CTO&country=United States&hasEmail=true&page=1&
                            dashboard). For daily pulls. Keep page=1 (or use after).
     after=<id>             cursor paging in id order. Send after=0 first, then
                            pagination.next_after from each response until it is null.
+  pagination.has_more says whether more records follow this page. When a search is too big to
+  count in time, total_is_estimate is true: total and totalPages are estimates, so do not stop
+  at totalPages. The same on all four databases.
   Every lead returned is saved to your account. Only NEW leads count toward the
   100k/day limit; fetching a lead you already have again is free.
-  Returns: { data: [...leads], pagination: { page, limit, total, totalPages, has_more, next_after }, rate_limit,
+  Returns: { data: [...leads], pagination: { page, limit, total, totalPages, total_is_estimate, has_more, next_after }, rate_limit,
              search_translation? }
   Lead fields include twitter_url, facebook_url, company_industry, company_size,
   employees_count, company_website, company_phone, company_annual_revenue,
@@ -346,7 +349,7 @@ GET /api/v1/database/local-businesses?category=Dentist&country=US&hasContact=tru
   POST /api/v1/database/local-businesses with a JSON body takes the same parameters (arrays as
            JSON arrays). Use it for a long url or long lists: a query string over ~16KB is refused.
   Optional: excludeDelivered=true, after=<id> (as above).
-  Returns: { data: [...businesses], pagination: { page, limit, total, totalPages, has_more, next_after },
+  Returns: { data: [...businesses], pagination: { page, limit, total, totalPages, total_is_estimate, has_more, next_after },
              rate_limit, search_translation?, searched_as?, lead_database? }
   Business fields include title, category_name, address, city, state, postal_code, country_code,
   phone, website, emails, total_score, reviews_count, lat, lng, and contact_first_name,
@@ -419,7 +422,7 @@ WORKFLOW EXAMPLES
 
 4. LEAD DATABASE (instant):
    GET /api/v1/database/leads?title=CTO&industry=computer+software&hasEmail=true&page=1
-   Loop pages until page > totalPages
+   Loop pages until pagination.has_more is false (totalPages can be an estimate)
    Every lead carries email_check_status (valid, valid_catch_all, invalid, unknown, not_checked) and email_checked_on:
    send ONLY to valid emails checked in the last 30 days; put every other email through email-validator first.
    Before sending: add replaceLeftContacts=true, wait for replacement.run_id (GET /api/v1/scrape/status/{run_id}),
@@ -435,7 +438,7 @@ WORKFLOW EXAMPLES
 
 7. LOCAL BUSINESS DATABASE (instant):
    GET /api/v1/database/local-businesses?keyword=dentist&location=Austin%2C+TX&hasEmail=true&page=1
-   Loop pages until page > totalPages
+   Loop pages until pagination.has_more is false (totalPages can be an estimate)
    Every business carries email_check_status / contact_email_check_status and their checked_on dates:
    send ONLY to valid emails checked in the last 30 days; put every other email through email-validator first.
    Before sending: add replaceLeftContacts=true, wait for replacement.run_id (GET /api/v1/scrape/status/{run_id}),
